@@ -1,8 +1,6 @@
 package com.ws101.Tan.EcommerceApi.Service;
 
-package com.ws101.tan.service;
-
-import com.ws101.Tan.model.Product;
+import com.ws101.Tan.ecommerceapi.model.Product;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -35,12 +33,10 @@ public class ProductService {
         products.add(new Product(10L, "Mouse", "Wireless mouse", 1200, "Accessories", 60, null));
     }
 
-    // Get all products
     public List<Product> getAllProducts() {
         return products;
     }
 
-    // Find product by ID
     public Product getProductById(Long id) {
         return products.stream()
                 .filter(p -> p.getId().equals(id))
@@ -48,14 +44,12 @@ public class ProductService {
                 .orElse(null);
     }
 
-    // Create product (auto ID generation)
     public Product addProduct(Product product) {
         product.setId(nextId++);
         products.add(product);
         return product;
     }
 
-    // Update product
     public Product updateProduct(Long id, Product updatedProduct) {
         for (Product p : products) {
             if (p.getId().equals(id)) {
@@ -71,29 +65,25 @@ public class ProductService {
         return null;
     }
 
-    // Delete product
     public boolean deleteProduct(Long id) {
         return products.removeIf(p -> p.getId().equals(id));
     }
 
-    // Filter by category
     public List<Product> getByCategory(String category) {
         return products.stream()
                 .filter(p -> p.getCategory().equalsIgnoreCase(category))
                 .collect(Collectors.toList());
     }
 
-    // Filter by price range
     public List<Product> getByPriceRange(double min, double max) {
         return products.stream()
                 .filter(p -> p.getPrice() >= min && p.getPrice() <= max)
                 .collect(Collectors.toList());
     }
 
-    // Search by name
     public List<Product> searchByName(String name) {
         return products.stream()
                 .filter(p -> p.getName().toLowerCase().contains(name.toLowerCase()))
                 .collect(Collectors.toList());
     }
-}
+}}
